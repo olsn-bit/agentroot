@@ -185,38 +185,29 @@ export function FleetView() {
         </Card>
       ) : null}
 
-      <div className="overflow-x-auto rounded-[var(--radius-card)] border border-[var(--border)] bg-[var(--surface)]">
-        <table className="w-full min-w-[820px] table-fixed text-sm">
-          <colgroup>
-            <col />
-            <col className="w-[4.5rem]" />
-            <col className="w-[5rem]" />
-            <col className="w-[5.5rem]" />
-            <col className="w-[5rem]" />
-            <col className="w-[9.5rem]" />
-            <col className="w-[10.5rem]" />
-          </colgroup>
+      <div className="@container overflow-x-auto rounded-[var(--radius-card)] border border-[var(--border)] bg-[var(--surface)]">
+        <table className="w-full text-sm">
           <thead>
             <tr className="border-b border-[var(--border)] text-[0.6875rem] uppercase tracking-[0.06em] text-[var(--muted)]">
               <th scope="col" className="py-2 pl-3 pr-2 text-left font-medium">
                 Host
               </th>
-              <th scope="col" className="px-2 py-2 text-right font-medium">
+              <th scope="col" className="w-px whitespace-nowrap px-2 py-2 text-right font-medium">
                 Score
               </th>
-              <th scope="col" className="px-2 py-2 text-right font-medium">
+              <th scope="col" className="w-px whitespace-nowrap px-2 py-2 text-right font-medium">
                 Checks
               </th>
-              <th scope="col" className="px-2 py-2 text-right font-medium">
+              <th scope="col" className="hidden w-px whitespace-nowrap px-2 py-2 text-right font-medium @[48rem]:table-cell">
                 Findings
               </th>
-              <th scope="col" className="px-2 py-2 text-right font-medium">
+              <th scope="col" className="hidden w-px whitespace-nowrap px-2 py-2 text-right font-medium @[48rem]:table-cell">
                 Actions
               </th>
-              <th scope="col" className="py-2 pl-8 pr-2 text-left font-medium">
+              <th scope="col" className="hidden w-px whitespace-nowrap py-2 pl-5 pr-2 text-left font-medium @[38rem]:table-cell">
                 Peers
               </th>
-              <th scope="col" className="py-2 pl-2 pr-3 text-right font-medium">
+              <th scope="col" className="w-px whitespace-nowrap py-2 pl-2 pr-3 text-right font-medium">
                 Open
               </th>
             </tr>
@@ -228,7 +219,7 @@ export function FleetView() {
               const reportRoot = record(row.report);
               return (
                 <tr key={row.key} className="transition-colors hover:bg-[var(--surface-subtle)]/50">
-                  <td className="py-2 pl-3 pr-2">
+                  <td className="max-w-[14rem] py-2 pl-3 pr-2 @[42rem]:max-w-[18rem]">
                     <span className="block truncate font-mono text-xs font-medium text-[var(--ink)]" title={row.url}>
                       {row.host}
                     </span>
@@ -237,7 +228,7 @@ export function FleetView() {
                       {reportRoot.offline ? " · offline bundle" : ""}
                     </span>
                   </td>
-                  <td className="px-2 py-2 text-right">
+                  <td className="whitespace-nowrap px-2 py-2 text-right">
                     {score === null ? (
                       <span className="text-[0.75rem] text-[var(--muted)]">—</span>
                     ) : (
@@ -252,19 +243,19 @@ export function FleetView() {
                       </span>
                     )}
                   </td>
-                  <td className="px-2 py-2 text-right font-mono text-xs tabular-nums text-[var(--ink-2)]">
+                  <td className="whitespace-nowrap px-2 py-2 text-right font-mono text-xs tabular-nums text-[var(--ink-2)]">
                     {row.report ? checksText(row.report) : "—"}
                   </td>
-                  <td className="px-2 py-2 text-right font-mono text-xs tabular-nums text-[var(--ink-2)]">
+                  <td className="hidden whitespace-nowrap px-2 py-2 text-right font-mono text-xs tabular-nums text-[var(--ink-2)] @[48rem]:table-cell">
                     {findings === null ? "—" : findings}
                   </td>
-                  <td className="px-2 py-2 text-right font-mono text-xs tabular-nums text-[var(--ink-2)]">
+                  <td className="hidden whitespace-nowrap px-2 py-2 text-right font-mono text-xs tabular-nums text-[var(--ink-2)] @[48rem]:table-cell">
                     {row.report ? actionsCount(row.report) : "—"}
                   </td>
-                  <td className="truncate py-2 pl-8 pr-2 font-mono text-[0.75rem] text-[var(--ink-2)]">
+                  <td className="hidden whitespace-nowrap py-2 pl-5 pr-2 font-mono text-[0.75rem] text-[var(--ink-2)] @[38rem]:table-cell">
                     {row.report ? peersText(row.report) : "—"}
                   </td>
-                  <td className="py-2 pl-2 pr-3">
+                  <td className="whitespace-nowrap py-2 pl-2 pr-3">
                     <div className="flex items-center justify-end gap-0.5">
                       <button
                         type="button"

@@ -224,8 +224,9 @@ export class AssistantMount {
   }
 
   /**
-   * Mute the runtime's Update button for 3.5 seconds right after a turn starts
-   * to prevent accidental double-clicks or double-Enter steering sends. Clears
+   * Immediately mute the runtime's Send/Update button for 3.5 seconds the
+   * instant a message is sent (0ms lag, blocks rapid double-clicks and
+   * double-Enter before the runtime even finishes toggling Update). Clears
    * immediately if the turn finishes before the cooldown expires.
    */
   static wireSendCooldown(send) {
@@ -234,31 +235,45 @@ export class AssistantMount {
 
     const COOLDOWN_MS = 3500;
     let timer = 0;
+    let cooldownUntil = 0;
     let wasSteering = send.classList.contains("ns-send-steering");
+
+    const isCoolingDown = () => Date.now() < cooldownUntil;
 
     const clearCooldown = () => {
       if (timer) {
         window.clearTimeout(timer);
         timer = 0;
       }
+      cooldownUntil = 0;
       delete send.dataset.cooldown;
       send.removeAttribute("aria-disabled");
     };
 
     const startCooldown = () => {
-      clearCooldown();
+      if (timer) {
+        window.clearTimeout(timer);
+        timer = 0;
+      }
+      cooldownUntil = Date.now() + COOLDOWN_MS;
       send.dataset.cooldown = "true";
       send.setAttribute("aria-disabled", "true");
       timer = window.setTimeout(() => {
         timer = 0;
+        cooldownUntil = 0;
         delete send.dataset.cooldown;
         send.removeAttribute("aria-disabled");
       }, COOLDOWN_MS);
     };
 
+    const hasDraftText = () => {
+      const input = document.querySelector("#agent-app textarea");
+      return input instanceof HTMLTextAreaElement && input.value.trim().length > 0;
+    };
+
     const classObserver = new MutationObserver(() => {
       const isSteering = send.classList.contains("ns-send-steering");
-      if (isSteering && !wasSteering) {
+      if (isSteering && !wasSteering && !isCoolingDown()) {
         startCooldown();
       } else if (!isSteering && wasSteering) {
         clearCooldown();
@@ -270,9 +285,13 @@ export class AssistantMount {
     send.addEventListener(
       "click",
       (event) => {
-        if (send.dataset.cooldown === "true") {
+        if (isCoolingDown()) {
           event.preventDefault();
           event.stopImmediatePropagation();
+          return;
+        }
+        if (hasDraftText()) {
+          startCooldown();
         }
       },
       true
@@ -284,14 +303,19 @@ export class AssistantMount {
         "keydown",
         (event) => {
           if (
-            send.dataset.cooldown === "true" &&
             event.key === "Enter" &&
             !event.shiftKey &&
             !event.isComposing &&
             event.target instanceof HTMLTextAreaElement
           ) {
-            event.preventDefault();
-            event.stopImmediatePropagation();
+            if (isCoolingDown()) {
+              event.preventDefault();
+              event.stopImmediatePropagation();
+              return;
+            }
+            if (event.target.value.trim().length > 0) {
+              startCooldown();
+            }
           }
         },
         true
