@@ -163,12 +163,15 @@ export default function App() {
       <CommandPalette />
       <OfflineDialog />
       <Toaster
-        position="bottom-right"
+        position="top-center"
+        offset={62}
+        richColors
         toastOptions={{
           style: {
             background: "var(--surface)",
             color: "var(--ink)",
-            border: "1px solid var(--border)",
+            border: "1px solid var(--border-strong)",
+            boxShadow: "0 8px 24px rgba(17, 17, 19, 0.14)",
           },
         }}
       />
