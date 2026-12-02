@@ -186,7 +186,7 @@ export function FleetView() {
       ) : null}
 
       <div className="overflow-x-auto rounded-[var(--radius-card)] border border-[var(--border)] bg-[var(--surface)]">
-        <table className="w-full min-w-[720px] table-fixed text-sm lg:min-w-0">
+        <table className="w-full min-w-[820px] table-fixed text-sm">
           <colgroup>
             <col />
             <col className="w-[4.5rem]" />
