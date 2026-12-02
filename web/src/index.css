@@ -2008,3 +2008,14 @@ dialog.assistant-expand .assistant-expand-body code {
   border: 1px solid var(--border);
   background-color: var(--surface-subtle);
 }
+
+/* ── 3.5s double-send cooldown on runtime Update button ── */
+#agent-app #ns-send.ns-send-steering[data-cooldown="true"],
+#agent-app #ns-send[data-cooldown="true"] {
+  background-color: var(--surface-subtle);
+  border-color: var(--border);
+  color: var(--muted);
+  opacity: 0.68;
+  cursor: not-allowed;
+  transition: background-color 180ms ease, color 180ms ease, opacity 180ms ease;
+}

@@ -213,6 +213,7 @@ export class AssistantMount {
     const observer = new MutationObserver(() => AssistantMount.scheduleBusyState());
     if (send) {
       observer.observe(send, { attributes: true, attributeFilter: ["disabled", "class"] });
+      AssistantMount.wireSendCooldown(send);
     }
     if (msgs) observer.observe(msgs, { childList: true, subtree: true });
     if (inputBar) {
@@ -220,6 +221,82 @@ export class AssistantMount {
     }
     AssistantMount.workingObserver = observer;
     AssistantMount.updateBusyState();
+  }
+
+  /**
+   * Mute the runtime's Update button for 3.5 seconds right after a turn starts
+   * to prevent accidental double-clicks or double-Enter steering sends. Clears
+   * immediately if the turn finishes before the cooldown expires.
+   */
+  static wireSendCooldown(send) {
+    if (!send || send.dataset.cooldownWired === "true") return;
+    send.dataset.cooldownWired = "true";
+
+    const COOLDOWN_MS = 3500;
+    let timer = 0;
+    let wasSteering = send.classList.contains("ns-send-steering");
+
+    const clearCooldown = () => {
+      if (timer) {
+        window.clearTimeout(timer);
+        timer = 0;
+      }
+      delete send.dataset.cooldown;
+      send.removeAttribute("aria-disabled");
+    };
+
+    const startCooldown = () => {
+      clearCooldown();
+      send.dataset.cooldown = "true";
+      send.setAttribute("aria-disabled", "true");
+      timer = window.setTimeout(() => {
+        timer = 0;
+        delete send.dataset.cooldown;
+        send.removeAttribute("aria-disabled");
+      }, COOLDOWN_MS);
+    };
+
+    const classObserver = new MutationObserver(() => {
+      const isSteering = send.classList.contains("ns-send-steering");
+      if (isSteering && !wasSteering) {
+        startCooldown();
+      } else if (!isSteering && wasSteering) {
+        clearCooldown();
+      }
+      wasSteering = isSteering;
+    });
+    classObserver.observe(send, { attributes: true, attributeFilter: ["class"] });
+
+    send.addEventListener(
+      "click",
+      (event) => {
+        if (send.dataset.cooldown === "true") {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+        }
+      },
+      true
+    );
+
+    const agentApp = document.getElementById("agent-app");
+    if (agentApp) {
+      agentApp.addEventListener(
+        "keydown",
+        (event) => {
+          if (
+            send.dataset.cooldown === "true" &&
+            event.key === "Enter" &&
+            !event.shiftKey &&
+            !event.isComposing &&
+            event.target instanceof HTMLTextAreaElement
+          ) {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+          }
+        },
+        true
+      );
+    }
   }
 
   /**
