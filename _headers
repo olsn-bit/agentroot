@@ -1,0 +1,35 @@
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; frame-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self' blob:; require-trusted-types-for 'script'; trusted-types agentify-website agentroot-svg;
+
+/agent-manifest.json
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=60
+
+/*.network.json
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=60
+
+/links.json
+  Access-Control-Allow-Origin: *
+
+/agent-mcp.json
+  Access-Control-Allow-Origin: *
+
+/.well-known/*
+  Access-Control-Allow-Origin: *
+
+/site-actions.js
+  ! Access-Control-Allow-Origin
+
+/bridge/action-bridge.html
+  Content-Security-Policy: default-src 'self'; script-src 'self'; connect-src 'self' https:; frame-ancestors *;
+  ! X-Frame-Options
+
+/bridge/agent-manifest.json
+  Access-Control-Allow-Origin: *
+
+/runtime/sandbox-worker.js
+  Content-Security-Policy: default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none';

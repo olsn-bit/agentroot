@@ -1,0 +1,6 @@
+AgentRoot
+Copyright (c) 2026 Oln
+
+This product includes the browser runtime from cognizant-ai-labs/agentic-web
+(skills/agentify-website/runtime/), licensed under the Apache License, Version 2.0.
+See runtime/LICENSE.txt for full license terms.

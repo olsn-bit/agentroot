@@ -1,0 +1,2003 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, "Cascadia Mono", Menlo, Consolas, monospace;
+}
+
+/* ============================================================ tokens */
+
+:root {
+  color-scheme: light;
+
+  --canvas: #f6f6f7;
+  --surface: #ffffff;
+  --surface-subtle: #efeff1;
+  --border: #e2e2e5;
+  --border-strong: #c7c7cd;
+  --input-border: #8a8a93;
+  --ink: #111113;
+  --ink-2: #3a3a40;
+  --muted: #66666f;
+  --accent: #141417;
+  --accent-fg: #ffffff;
+  --accent-soft: color-mix(in srgb, var(--accent) 8%, transparent);
+  --accent-hover: var(--ink-2);
+  --accent-action: var(--accent);
+  --accent-ink: var(--accent-fg);
+  --ok: #15803d;
+  --warn: #b45309;
+  --danger: #c81e1e;
+  --focus: #111113;
+
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, "Cascadia Mono", Menlo, Consolas, monospace;
+
+  /* Runtime bridge aliases. */
+  --chrome: var(--surface-subtle);
+  --surface-2: var(--surface-subtle);
+  --surface-hover: var(--surface-subtle);
+  --secondary: var(--ink-2);
+  --success-fg: var(--ok);
+  --success-bg: color-mix(in srgb, var(--ok) 10%, var(--surface));
+  --success-border: color-mix(in srgb, var(--ok) 35%, var(--border));
+  --warning-fg: var(--warn);
+  --warning-bg: var(--surface);
+  --warning-border: var(--border);
+  --danger-fg: var(--danger);
+  --danger-bg: var(--surface);
+  --danger-border: var(--border);
+  --info-fg: var(--ink-2);
+  --info-bg: var(--surface-subtle);
+  --info-border: var(--border);
+  --neutral-fg: var(--muted);
+  --neutral-bg: var(--surface-subtle);
+  --neutral-border: var(--border);
+
+  --text-11: 0.6875rem;
+  --text-12: 0.75rem;
+  --text-13: 0.8125rem;
+  --text-14: 0.875rem;
+  --text-16: 1rem;
+  --text-20: 1.25rem;
+  --text-28: 1.75rem;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 40px;
+  --space-8: 64px;
+
+  --radius-card: 10px;
+  --radius-control: 6px;
+  --radius-pill: 999px;
+
+  --shadow-pop: 0 12px 32px rgba(17, 17, 19, 0.12);
+  --shadow-control: 0 1px 2px rgba(17, 17, 19, 0.06);
+
+  --header-h: 48px;
+  --assistant-w: 420px;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --canvas: #101012;
+  --surface: #18181b;
+  --surface-subtle: #202024;
+  --border: #2c2c31;
+  --border-strong: #4a4a52;
+  --input-border: #71717a;
+  --ink: #f4f4f6;
+  --ink-2: #c9c9d0;
+  --muted: #95959e;
+  --accent: #f4f4f6;
+  --accent-fg: #111113;
+  --accent-soft: color-mix(in srgb, var(--accent) 14%, transparent);
+  --accent-hover: var(--ink-2);
+  --accent-action: var(--accent);
+  --accent-ink: var(--accent-fg);
+  --ok: #34d399;
+  --warn: #fbbf24;
+  --danger: #f87171;
+  --focus: #f4f4f6;
+}
+
+/* ============================================================ base */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--border-strong);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--muted);
+}
+
+::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+::-webkit-scrollbar-corner {
+  background-color: transparent;
+}
+
+html {
+  height: 100%;
+  scroll-padding-top: calc(var(--header-h) + 12px);
+}
+
+/* Display settings > Text size. Scaling the root font size lifts every rem
+   based label, control and table cell in one pass; no component re-renders. */
+html[data-text-scale="small"] {
+  font-size: 90%;
+}
+
+html[data-text-scale="large"] {
+  font-size: 116%;
+}
+
+body {
+  min-height: 100dvh;
+  margin: 0;
+  background-color: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+[data-theme="dark"] body {
+  line-height: 1.6;
+}
+
+#root {
+  min-height: 100dvh;
+  transition: padding-right 160ms ease-out;
+}
+
+@media (min-width: 1024px) {
+  body.assistant-open #root {
+    padding-right: var(--assistant-w);
+  }
+
+  body.assistant-open.assistant-minimized #root,
+  body.assistant-open:has(#assistant[data-minimized="true"]) #root {
+    padding-right: 0;
+  }
+}
+
+@layer base {
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+}
+
+::selection {
+  background-color: color-mix(in srgb, var(--accent) 20%, transparent);
+  color: inherit;
+}
+
+#agent-app .ns-msg.user::selection,
+#agent-app .ns-msg.user *::selection {
+  background-color: rgba(255, 255, 255, 0.28);
+  color: var(--accent-fg);
+}
+
+[data-theme="dark"] #agent-app .ns-msg.user::selection,
+[data-theme="dark"] #agent-app .ns-msg.user *::selection {
+  background-color: rgba(9, 9, 11, 0.24);
+  color: var(--accent-fg);
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-ligatures: none;
+  font-feature-settings: "zero" 1;
+}
+
+.tnum {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 100;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background-color: var(--surface);
+  color: var(--ink);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  text-decoration: none;
+  transform: translateY(-160%);
+  transition: transform 120ms ease-out;
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ==================================================== command palette */
+
+.palette-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background-color: color-mix(in srgb, var(--ink) 26%, transparent);
+}
+
+.palette-dialog {
+  position: fixed;
+  top: 12vh;
+  left: 50%;
+  z-index: 61;
+  display: flex;
+  width: min(560px, calc(100vw - 32px));
+  max-height: min(72vh, 620px);
+  flex-direction: column;
+  overflow: hidden;
+  transform: translateX(-50%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background-color: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-pop);
+  animation: palette-in 120ms ease-out;
+}
+
+@keyframes palette-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -4px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+.palette-dialog [cmdk-list] {
+  max-height: min(56vh, 460px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: 6px;
+  padding: 6px;
+}
+
+.palette-dialog [cmdk-group-heading] {
+  padding: 8px 8px 4px;
+  color: var(--muted);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.palette-dialog [cmdk-group] + [cmdk-group] {
+  margin-top: 4px;
+  border-top: 1px solid var(--border);
+}
+
+.palette-dialog [cmdk-item] {
+  display: flex;
+  min-height: 36px;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 9px;
+  border-radius: var(--radius-control);
+  color: var(--ink-2);
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+
+.palette-dialog [cmdk-item][data-selected="true"] {
+  background-color: var(--surface-subtle);
+  color: var(--ink);
+}
+
+.palette-dialog [cmdk-item][data-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* The palette input is the only focusable element inside the dialog, so a
+   focus rectangle around it reads as a stray box. The caret is the affordance. */
+.palette-dialog [cmdk-input]:focus-visible {
+  outline: none;
+}
+
+.palette-dialog [cmdk-item] svg {
+  flex: none;
+  color: var(--muted);
+}
+
+.palette-dialog [cmdk-item][data-selected="true"] svg {
+  color: var(--ink);
+}
+
+.palette-dialog [cmdk-empty] {
+  padding: 28px 16px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .palette-dialog {
+    top: 8vh;
+    max-height: min(78vh, 620px);
+  }
+
+  .palette-dialog [cmdk-item] {
+    min-height: 44px;
+  }
+}
+
+/* ================================================== assistant drawer */
+
+/* The workbench Topbar owns the visible Ask AI trigger. On phone widths the
+   Topbar hides it, so the runtime's own launcher becomes a quiet fallback. */
+#assistant-toggle {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  #assistant-toggle {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 35;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background-color: var(--surface);
+    color: var(--ink);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    box-shadow: var(--shadow-control);
+    transition: background-color 120ms ease-out, border-color 120ms ease-out;
+  }
+
+  #assistant-toggle:hover {
+    border-color: var(--ink-2);
+    background-color: var(--surface-subtle);
+  }
+
+  body.assistant-open #assistant-toggle {
+    display: none;
+  }
+}
+
+#assistant {
+  position: fixed;
+  top: var(--header-h);
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  display: flex;
+  width: var(--assistant-w);
+  max-width: 100vw;
+  flex-direction: column;
+  overflow: hidden;
+  border-left: 1px solid var(--border);
+  background-color: var(--surface);
+}
+
+#assistant[data-minimized="true"] {
+  top: auto;
+  right: 16px;
+  bottom: 16px;
+  left: auto;
+  width: min(360px, calc(100vw - 32px));
+  max-width: calc(100vw - 32px);
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(17, 17, 19, 0.1);
+}
+
+#assistant[data-minimized="true"] #agent-app,
+#assistant[data-minimized="true"] #assistant-status,
+#assistant[data-minimized="true"] .assistant-head-views,
+#assistant[data-minimized="true"] .assistant-local,
+#assistant[data-minimized="true"] #assistant-minimize,
+#assistant[data-minimized="true"] .assistant-working,
+#assistant[data-minimized="true"] .assistant-note {
+  display: none !important;
+}
+
+#assistant[data-minimized="true"] .assistant-card {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 6px 0 12px;
+}
+
+#assistant[data-minimized="true"] .assistant-head {
+  display: contents;
+}
+
+#assistant[data-minimized="true"] .assistant-head-text {
+  order: 1;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+#assistant[data-minimized="true"] .assistant-head-actions {
+  order: 3;
+  gap: 4px;
+  margin-left: 0;
+}
+
+#assistant[data-minimized="true"] .assistant-head h2 {
+  font-size: 0.78125rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+
+#assistant .assistant-card {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+/* The drawer header is the same 48px bar as the workbench topbar, so the two
+   surfaces read as one architectural frame instead of a floating card. */
+#assistant .assistant-head {
+  display: flex;
+  height: var(--header-h);
+  flex: none;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 8px 0 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+#assistant[data-minimized="true"] .assistant-head {
+  height: auto;
+  padding: 0;
+  border-bottom: 0;
+}
+
+#assistant .assistant-head-text {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+#assistant .assistant-head h2 {
+  margin: 0;
+  overflow: hidden;
+  color: var(--ink);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#assistant .assistant-head h2:focus,
+#assistant .assistant-head h2:focus-visible {
+  outline: none;
+}
+
+#assistant .assistant-note {
+  display: none;
+}
+
+#assistant .assistant-head-actions {
+  display: flex;
+  flex: none;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+  margin-left: auto;
+}
+
+#assistant .assistant-head-views {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+#assistant .assistant-head .icon-btn,
+#assistant .assistant-head-btn {
+  display: inline-flex;
+  width: 26px;
+  height: 26px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  background-color: transparent;
+  color: var(--muted);
+  line-height: 1;
+  transition: background-color 120ms ease-out, border-color 120ms ease-out, color 120ms ease-out;
+}
+
+#assistant .assistant-head .icon-btn:hover,
+#assistant .assistant-head-btn:hover {
+  border-color: var(--border);
+  background-color: var(--surface-subtle);
+  color: var(--ink);
+}
+
+#assistant .assistant-head-btn[aria-pressed="true"] {
+  border-color: var(--border);
+  background-color: var(--surface-subtle);
+  color: var(--ink);
+}
+
+#assistant .assistant-close {
+  font-size: 1rem;
+  color: var(--muted);
+}
+
+#assistant .assistant-close:hover {
+  color: var(--ink);
+}
+
+#assistant .assistant-quick {
+  display: none;
+  height: 26px;
+  align-items: center;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background-color: var(--surface);
+  color: var(--ink-2);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+#assistant .assistant-quick:hover {
+  border-color: var(--ink-2);
+  color: var(--ink);
+}
+
+#assistant[data-minimized="true"] .assistant-restore {
+  display: inline-flex;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: var(--radius-control);
+  font-size: 0.6875rem;
+}
+
+#assistant[data-minimized="true"] .assistant-close {
+  width: 28px;
+  height: 28px;
+  font-size: 0.9375rem;
+}
+
+#assistant-status {
+  flex: none;
+  margin: 0;
+  padding: 7px 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.6875rem;
+  line-height: 1.45;
+}
+
+#assistant-status:empty {
+  display: none;
+}
+
+#assistant .assistant-working,
+#assistant .assistant-mini-status {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+#assistant .assistant-working {
+  margin-top: 2px;
+  color: var(--ink-2);
+}
+
+#assistant .assistant-working::before,
+#assistant[data-busy="true"] .assistant-mini-status::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: currentColor;
+  animation: assistant-working-pulse 1.1s ease-in-out infinite;
+}
+
+#assistant[data-minimized="true"] .assistant-mini-status {
+  display: inline-flex;
+  order: 2;
+  max-width: 76px;
+  flex: none;
+  align-self: center;
+  align-items: center;
+  gap: 5px;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  color: var(--muted);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1;
+  text-overflow: ellipsis;
+}
+
+#assistant[data-minimized="true"] .assistant-mini-status::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  flex: none;
+  border-radius: 50%;
+  background-color: var(--muted);
+}
+
+@keyframes assistant-working-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+#assistant #agent-app {
+  flex: 1 1 auto;
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+  gap: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+#assistant .assistant-panels {
+  display: grid;
+  flex: 1 1 auto;
+  min-height: 0;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 0;
+  overflow: hidden;
+}
+
+#assistant [data-ns-slot] {
+  min-width: 0;
+  min-height: 0;
+}
+
+#assistant [data-ns-slot="chat"],
+#assistant [data-ns-slot="agents"] {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+#assistant [data-ns-slot="agents"] {
+  overflow-y: auto;
+}
+
+#assistant [data-ns-slot="settings"] {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  overflow-y: auto;
+  padding: 12px 14px 16px;
+  scroll-padding-block: 12px;
+}
+
+#assistant[data-assistant-view="settings"] #agent-app {
+  overflow: hidden;
+}
+
+#assistant[data-assistant-view="settings"] [data-ns-slot="settings"] {
+  flex: 1 1 auto;
+  overflow-y: auto;
+}
+
+#assistant[data-assistant-view="chat"] [data-ns-slot="settings"],
+#assistant[data-assistant-view="settings"] .assistant-panels,
+#assistant[data-assistant-view="agents"] [data-ns-slot="chat"] {
+  display: none !important;
+}
+
+@media (max-width: 640px) {
+  #assistant {
+    width: 100vw;
+    max-width: 100vw;
+  }
+
+  #assistant .assistant-card {
+    padding: 0;
+  }
+
+  #assistant .assistant-head {
+    padding: 0 6px 0 12px;
+  }
+
+  #assistant .assistant-head .icon-btn,
+  #assistant .assistant-head-btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  #assistant .assistant-quick {
+    min-height: 44px;
+  }
+}
+
+/* ================================== Cognizant runtime theme bridge (ns-*) */
+
+#agent-app {
+  --ns-bg: var(--surface);
+  --ns-fg: var(--ink);
+  --ns-border: var(--border);
+  --ns-accent: var(--accent) !important;
+  --ns-primary: var(--accent) !important;
+  --ns-header-bg: var(--surface);
+  --ns-header-fg: var(--ink);
+  --ns-header-pad: 0;
+  --ns-mainw: 1fr;
+  --ns-railw: 100%;
+  --ns-muted: var(--muted);
+  --ns-panelbg: var(--surface-subtle);
+  --ns-msgbg: var(--surface-subtle);
+  --ns-user-bg: var(--accent);
+  --ns-user-fg: var(--accent-fg);
+  --ns-font: var(--font-sans);
+  --ns-radius: 8px;
+
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+#agent-app .ns-app,
+#agent-app .ns-composed-app,
+#agent-app .ns-main,
+#agent-app .ns-chat,
+#agent-app .ns-msg.bot,
+#agent-app .ns-status,
+#agent-app .ns-in-use,
+#agent-app .ns-breadcrumb,
+#agent-app .ns-agents h3,
+#agent-app .ns-settings-body label,
+#agent-app .ns-settings-body .ns-or,
+#agent-app .ns-settings-body .ns-hint,
+#agent-app .ns-settings-advanced > summary {
+  background-color: transparent;
+  color: var(--ink);
+}
+
+#agent-app .ns-chat {
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
+}
+
+/* Runtime action rail above the conversation: one quiet hairline row. */
+#agent-app .ns-action-status {
+  padding: 7px 14px !important;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.6875rem !important;
+  line-height: 1.5;
+}
+
+#agent-app .ns-action-status summary {
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+#agent-app .ns-action-status p {
+  margin: 6px 0 0;
+}
+
+#agent-app .ns-msgs {
+  gap: 8px;
+  padding: 12px 12px 6px;
+}
+
+#agent-app .ns-msg {
+  max-width: 88%;
+  min-width: 0;
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-size: 0.78125rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+#agent-app .ns-msg.ns-rich {
+  white-space: normal;
+}
+
+#agent-app .ns-msg.bot {
+  max-width: 100%;
+  border: 1px solid var(--border);
+  background-color: var(--surface-subtle);
+  color: var(--ink);
+}
+
+#agent-app .ns-msg.user {
+  border: 1px solid var(--accent);
+  background-color: var(--accent);
+  color: var(--accent-fg);
+}
+
+#agent-app .ns-rich > :first-child {
+  margin-top: 0;
+}
+
+#agent-app .ns-rich > :last-child {
+  margin-bottom: 0;
+}
+
+#agent-app .ns-rich p {
+  margin: 0.45rem 0;
+}
+
+#agent-app .ns-rich ul {
+  list-style-type: disc;
+  padding-left: 1.15rem;
+  margin: 0.45rem 0;
+}
+
+#agent-app .ns-rich ol {
+  list-style-type: decimal;
+  padding-left: 1.25rem;
+  margin: 0.45rem 0;
+}
+
+#agent-app .ns-rich li {
+  margin: 0.25rem 0;
+}
+
+#agent-app .ns-rich h1,
+#agent-app .ns-rich h2,
+#agent-app .ns-rich h3,
+#agent-app .ns-rich h4,
+#agent-app .ns-rich h5,
+#agent-app .ns-rich h6 {
+  margin: 0.75rem 0 0.3rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+#agent-app .ns-rich strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+#agent-app .ns-rich code {
+  font-family: var(--font-mono);
+  font-size: 0.71875rem;
+  padding: 0.06rem 0.28rem;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  overflow-wrap: anywhere;
+}
+
+#agent-app .ns-rich pre {
+  margin: 0.5rem 0;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background-color: var(--surface);
+  overflow-x: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: var(--font-mono);
+  font-size: 0.71875rem;
+  line-height: 1.45;
+}
+
+#agent-app .ns-rich pre code {
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+}
+
+#agent-app .ns-rich .ns-table-scroll {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 0.5rem 0;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background-color: var(--surface);
+}
+
+#agent-app .ns-rich table {
+  width: max-content;
+  min-width: 100%;
+  border-collapse: collapse;
+  font-size: 0.71875rem;
+  line-height: 1.4;
+}
+
+#agent-app .ns-rich th,
+#agent-app .ns-rich td {
+  padding: 0.4rem 0.55rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+  max-width: 14rem;
+  overflow-wrap: break-word;
+}
+
+#agent-app .ns-rich th {
+  font-weight: 600;
+  color: var(--ink-2);
+  background-color: var(--surface-subtle);
+  white-space: nowrap;
+}
+
+#agent-app .ns-rich tr:last-child td {
+  border-bottom: 0;
+}
+
+#agent-app .ns-rich blockquote {
+  margin: 0.5rem 0;
+  padding-left: 0.625rem;
+  border-left: 2px solid var(--border-strong);
+  color: var(--ink-2);
+}
+
+#agent-app .ns-turn-status {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+#agent-app .ns-turn-status-spinner,
+#agent-app .ns-status .ns-spin {
+  border-color: var(--ink-2);
+  border-top-color: transparent;
+}
+
+#agent-app .ns-inputbar {
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 6px;
+  border-top: 1px solid var(--border);
+  padding: 8px 12px;
+}
+
+#agent-app .ns-inputbar input {
+  flex: 1 1 auto;
+  height: 36px;
+  min-height: 36px;
+  padding: 0 10px;
+  font-size: 0.78125rem;
+}
+
+#agent-app .ns-inputbar button {
+  height: 36px;
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: 0.75rem;
+}
+
+#agent-app #ns-newchat {
+  height: 36px;
+  padding: 0 10px;
+  font-size: 0.6875rem;
+  font-weight: 500;
+}
+
+#agent-app .ns-inputbar input,
+#agent-app .ns-inputbar textarea,
+#agent-app .ns-settings-body input[type="text"],
+#agent-app .ns-settings-body input[type="password"],
+#agent-app .ns-settings-body input:not([type]),
+#agent-app .ns-settings-body select,
+#agent-app .ns-linker-form input,
+#agent-app .ns-toolbar input,
+#agent-app .ns-w-row input[type="text"],
+#agent-app .ns-w-row input[type="number"],
+#agent-app .ns-w-row input[type="date"],
+#agent-app .ns-w-row input[type="time"],
+#agent-app .ns-w-row select,
+#agent-app .ns-w-row textarea {
+  min-height: 34px;
+  padding: 6px 9px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background-color: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+}
+
+#agent-app .ns-settings-body input[type="text"],
+#agent-app .ns-settings-body input[type="password"],
+#agent-app .ns-settings-body input:not([type]),
+#agent-app .ns-settings-body select {
+  height: 34px;
+  padding: 0 9px;
+  font-size: 0.75rem;
+}
+
+/* One clean chevron on every runtime select: the native double arrow reads as
+   legacy chrome next to hairline controls. */
+#agent-app select {
+  appearance: none;
+  padding-right: 28px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2366666f' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6.5 8 10.5 12 6.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  background-size: 12px 12px;
+}
+
+[data-theme="dark"] #agent-app select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2395959e' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6.5 8 10.5 12 6.5'/%3E%3C/svg%3E");
+}
+
+#agent-app .ns-inputbar input::placeholder,
+#agent-app .ns-w-row input::placeholder,
+#agent-app .ns-w-row textarea::placeholder {
+  color: var(--muted);
+}
+
+#agent-app .ns-inputbar button,
+#agent-app .ns-settings-body button:not(.ghost),
+#agent-app .ns-consent-actions button:not(.ghost),
+#agent-app .ns-linker-form button:not(.ghost),
+#agent-app .ns-w-btn:not(.ghost) {
+  min-height: 34px;
+  padding: 6px 14px;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-control);
+  background-color: var(--accent);
+  color: var(--accent-fg);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  transition: background-color 120ms ease-out, border-color 120ms ease-out, opacity 120ms ease-out;
+}
+
+#agent-app .ns-inputbar button:hover,
+#agent-app .ns-settings-body button:not(.ghost):hover,
+#agent-app .ns-consent-actions button:not(.ghost):hover,
+#agent-app .ns-linker-form button:not(.ghost):hover,
+#agent-app .ns-w-btn:not(.ghost):hover {
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+/* Settings actions: one filled Monochrome Ink CTA plus quiet outlined
+   provider sign-ins on a single compact row. */
+#agent-app .ns-settings-body button {
+  height: 34px;
+}
+
+#agent-app .ns-settings-body .ns-start-actions button {
+  padding: 0 10px;
+  font-size: 0.71875rem;
+}
+
+#agent-app .ns-settings-body #ns-connect-otari,
+#agent-app .ns-settings-body #ns-connect-openrouter {
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  color: var(--ink);
+  font-weight: 500;
+}
+
+#agent-app .ns-settings-body #ns-connect-otari:hover,
+#agent-app .ns-settings-body #ns-connect-openrouter:hover {
+  border-color: var(--border-strong);
+  background-color: var(--surface-subtle);
+  color: var(--ink);
+}
+
+#agent-app .ns-start-actions {
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+}
+
+#agent-app .ns-settings-body .ns-or {
+  display: none;
+}
+
+#agent-app .ns-settings-body .ns-hint,
+#agent-app .ns-settings-body .ns-key-help p {
+  font-size: 0.6875rem;
+  line-height: 1.5;
+}
+
+#agent-app .ns-inputbar button:disabled,
+#agent-app .ns-w-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+#agent-app .ns-settings-body button.ghost,
+#agent-app .ns-linker-form button.ghost,
+#agent-app .ns-w-btn.ghost,
+#agent-app .ns-devtoggle {
+  border: 1px solid var(--border);
+  background-color: transparent;
+  color: var(--ink-2);
+}
+
+#agent-app .ns-settings-body button.ghost:hover,
+#agent-app .ns-linker-form button.ghost:hover,
+#agent-app .ns-w-btn.ghost:hover,
+#agent-app .ns-devtoggle:hover {
+  border-color: var(--ink-2);
+  color: var(--ink);
+}
+
+#agent-app .ns-header {
+  border-bottom: 1px solid var(--border);
+  background-color: var(--surface);
+  color: var(--ink);
+}
+
+#agent-app .ns-header h1,
+#agent-app .ns-header h2,
+#agent-app .ns-title {
+  display: none;
+}
+
+#agent-app .ns-llmbadge {
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background-color: var(--surface);
+  color: var(--ink-2);
+  font-size: 0.6875rem;
+  font-weight: 500;
+}
+
+#agent-app .ns-llmbadge.mock {
+  color: var(--warn);
+}
+
+#agent-app .ns-llmbadge.real {
+  color: var(--ok);
+}
+
+#agent-app .ns-llmbadge.pending {
+  color: var(--muted);
+}
+
+#agent-app .ns-llmbadge.error {
+  color: var(--danger);
+}
+
+#agent-app .ns-agents,
+#agent-app .ns-graph,
+#agent-app .ns-log {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background-color: var(--surface);
+  color: var(--ink);
+}
+
+#agent-app .ns-agents {
+  background-color: var(--surface-subtle);
+}
+
+#agent-app .ns-agents h3,
+#agent-app .ns-graph h3,
+#agent-app .ns-log h3 {
+  color: var(--muted);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+#agent-app .ns-anode,
+#agent-app .ns-widget,
+#agent-app .ns-tbox,
+#agent-app .ns-modal-card,
+#agent-app .ns-w-choice,
+#agent-app .ns-node {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background-color: var(--surface);
+  color: var(--ink);
+  transition: border-color 120ms ease-out, background-color 120ms ease-out, box-shadow 120ms ease-out;
+}
+
+#agent-app .ns-widget {
+  border-top: 1px solid var(--border);
+}
+
+#agent-app .ns-anode:hover,
+#agent-app .ns-w-choice:hover:not(:disabled),
+#agent-app .ns-tbox:hover {
+  border-color: var(--ink-2);
+  background-color: var(--surface-subtle);
+}
+
+#agent-app .ns-anode.active,
+#agent-app .ns-anode.done,
+#agent-app .ns-tbox.active {
+  border-color: var(--ink);
+  background-color: var(--surface-subtle);
+  box-shadow: none;
+}
+
+#agent-app .ns-anode .ns-adot,
+#agent-app .ns-tbox .ns-tdot {
+  background-color: var(--border-strong);
+}
+
+#agent-app .ns-anode.active .ns-adot,
+#agent-app .ns-tbox.active .ns-tdot {
+  background-color: var(--ink);
+}
+
+#agent-app .ns-anode.done .ns-adot {
+  background-color: var(--ok);
+}
+
+#agent-app .ns-anode .ns-arole,
+#agent-app .ns-anode .ns-aaddr,
+#agent-app .ns-w-desc,
+#agent-app .ns-w-fdesc,
+#agent-app .ns-w-csub,
+#agent-app .ns-settings summary,
+#agent-app .ns-settings-body label,
+#agent-app .ns-settings-advanced > summary,
+#agent-app .ns-hint {
+  color: var(--muted);
+}
+
+#agent-app .ns-w-ctitle,
+#agent-app .ns-w-label,
+#agent-app .ns-w-fv {
+  color: var(--ink);
+}
+
+#agent-app .ns-w-cmeta,
+#agent-app .ns-key-help > a,
+#agent-app .ns-key-providers a,
+#agent-app .ns-openrouter-key a,
+#agent-app .ns-otari-key a {
+  color: var(--ink);
+}
+
+#agent-app .ns-key-help {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background-color: var(--surface-subtle);
+}
+
+#agent-app .ns-key-providers a {
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  font-weight: 500;
+}
+
+#agent-app .ns-key-providers small {
+  color: var(--muted);
+}
+
+#agent-app .ns-settings {
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+}
+
+/* Drawer settings view: hairline form density rather than a raw stacked form. */
+#assistant #agent-app .ns-settings {
+  border-top: 0;
+  font-size: 0.75rem;
+}
+
+#assistant #agent-app .ns-settings > summary {
+  margin: 0 0 12px;
+  padding: 0;
+  color: var(--ink);
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  list-style: none;
+}
+
+#assistant #agent-app .ns-settings > summary::-webkit-details-marker {
+  display: none;
+}
+
+#assistant #agent-app .ns-settings-body {
+  gap: 10px;
+  padding: 0;
+  font-size: 0.75rem;
+}
+
+#assistant #agent-app .ns-settings-body label {
+  gap: 4px;
+  color: var(--muted);
+  font-size: 0.6875rem;
+  font-weight: 500;
+}
+
+#assistant #agent-app .ns-in-use {
+  color: var(--ink);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+#assistant #agent-app .ns-key-help {
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background-color: var(--surface-subtle);
+  color: var(--ink-2);
+}
+
+#assistant #agent-app .ns-key-help strong {
+  color: var(--ink);
+  font-size: 0.71875rem;
+  font-weight: 600;
+}
+
+#assistant #agent-app .ns-key-help p {
+  color: var(--ink-2);
+}
+
+#assistant #agent-app .ns-key-help > a {
+  display: inline-flex;
+  min-height: 24px;
+  align-items: center;
+  color: var(--ink);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+#assistant #agent-app .ns-key-providers {
+  gap: 4px;
+}
+
+#assistant #agent-app .ns-key-providers a {
+  padding: 4px 8px;
+  border-radius: var(--radius-control);
+  color: var(--ink-2);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+#assistant #agent-app .ns-key-providers a:hover {
+  border-color: var(--border-strong);
+  color: var(--ink);
+}
+
+#assistant #agent-app .ns-key-providers small {
+  font-size: 0.625rem;
+}
+
+#assistant #agent-app .ns-openrouter-key a,
+#assistant #agent-app .ns-otari-key a {
+  display: inline-flex;
+  min-height: 24px;
+  align-items: center;
+  color: var(--ink-2);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+#assistant #agent-app .ns-settings-advanced {
+  margin-top: 2px;
+}
+
+#assistant #agent-app .ns-settings-advanced > summary {
+  padding: 8px 0;
+  color: var(--muted);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+#assistant #agent-app .ns-settings-advanced-body {
+  gap: 8px;
+}
+
+#assistant #agent-app .ns-profile-actions {
+  gap: 6px;
+}
+
+#assistant #agent-app .ns-profile-actions button.ghost {
+  height: 30px;
+  padding: 0 10px;
+  font-size: 0.6875rem;
+}
+
+#assistant #agent-app .ns-hint {
+  margin-top: 0;
+  font-size: 0.6875rem;
+  line-height: 1.5;
+}
+
+/* Drawer agents view: the drawer is the frame, so only the agent rows carry a
+   hairline card. */
+#assistant #agent-app .ns-header {
+  gap: 6px;
+  padding: 6px 12px;
+}
+
+#assistant #agent-app .ns-agents {
+  gap: 8px;
+  padding: 12px 14px;
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
+}
+
+#assistant #agent-app .ns-agents h3 {
+  font-size: 0.625rem;
+  letter-spacing: 0.08em;
+}
+
+#assistant #agent-app .ns-status {
+  font-size: 0.71875rem;
+}
+
+#assistant #agent-app .ns-anode {
+  padding: 7px 9px;
+}
+
+#assistant #agent-app .ns-anode .ns-aname {
+  font-size: 0.78125rem;
+}
+
+#agent-app .ns-settings-advanced {
+  border-top: 1px solid var(--border);
+}
+
+#agent-app .ns-w-field {
+  border-bottom: 1px dashed var(--border);
+}
+
+#agent-app .ns-w-fk {
+  color: var(--muted);
+}
+
+#agent-app .ns-node.active {
+  background-color: var(--accent);
+  color: var(--accent-fg);
+}
+
+#agent-app .ns-node.origin {
+  background-color: var(--surface-subtle);
+  border-color: var(--warn);
+  color: var(--ink);
+}
+
+#agent-app .ns-pill {
+  background-color: var(--surface-subtle);
+  color: var(--ink-2);
+}
+
+#agent-app .ns-row {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background-color: var(--surface-subtle);
+  color: var(--ink-2);
+  font-family: var(--font-mono);
+}
+
+#agent-app .ns-row pre {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background-color: var(--surface);
+  color: var(--ink);
+}
+
+#agent-app .ns-row .ns-meta {
+  color: var(--muted);
+}
+
+#agent-app .ns-row.k-error,
+#agent-app .ns-row.status-error {
+  border-color: var(--danger);
+}
+
+#agent-app .ns-row.k-error .ns-tag,
+#agent-app .ns-row.status-error .ns-tag {
+  color: var(--danger);
+}
+
+#agent-app .ns-toolbar input {
+  font-size: 0.75rem;
+}
+
+#agent-app .ns-modal {
+  background-color: color-mix(in srgb, var(--ink) 34%, transparent);
+}
+
+#agent-app .ns-modal-close {
+  color: var(--muted);
+}
+
+#agent-app .ns-consent {
+  border: 1px solid var(--warn);
+  background-color: var(--surface);
+}
+
+#agent-app .ns-consent-title,
+#agent-app .ns-consent-req {
+  color: var(--ink);
+}
+
+#agent-app .ns-consent-sub {
+  color: var(--muted);
+  font-family: var(--font-mono);
+}
+
+#agent-app .ns-consent-actions button.ghost {
+  border: 1px solid var(--border);
+  background-color: transparent;
+  color: var(--warn);
+}
+
+#agent-app .ns-consent-done {
+  color: var(--ok);
+}
+
+#agent-app .ns-linker {
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+}
+
+#agent-app .ns-linker-title {
+  color: var(--ink);
+}
+
+#agent-app .ns-linker-sub {
+  color: var(--muted);
+}
+
+#agent-app .ns-key-help p,
+#agent-app .ns-in-use {
+  color: var(--ink-2);
+}
+
+#agent-app .ns-hint.warn {
+  color: var(--warn);
+  font-weight: 500;
+}
+
+#agent-app .ns-devtoggle.on {
+  border-color: var(--ink);
+  background-color: var(--accent);
+  color: var(--accent-fg);
+}
+
+#agent-app .ns-start-actions button,
+#agent-app .ns-profile-actions button {
+  align-self: auto;
+}
+
+/* ================================== Irreversible action confirmation dialog */
+
+dialog.assistant-review {
+  margin: auto;
+  width: min(460px, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+  padding: 1.25rem 1.375rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background-color: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.24);
+}
+
+dialog.assistant-review::backdrop {
+  background: rgba(15, 15, 18, 0.55);
+  backdrop-filter: blur(4px);
+}
+
+dialog.assistant-review h2 {
+  margin: 0 0 0.375rem;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+dialog.assistant-review > p {
+  margin: 0 0 1rem;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+dialog.assistant-review dl {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: 0.4375rem 0.75rem;
+  margin: 0 0 0.875rem;
+  padding: 0.75rem 0.875rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background-color: var(--surface-subtle);
+  font-size: 0.8125rem;
+}
+
+dialog.assistant-review dt {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+dialog.assistant-review dd {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  word-break: break-word;
+}
+
+dialog.assistant-review details {
+  margin: 0 0 1.125rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+dialog.assistant-review summary {
+  cursor: pointer;
+  font-weight: 500;
+  color: var(--ink-2);
+  user-select: none;
+}
+
+dialog.assistant-review pre {
+  margin: 0.5rem 0 0;
+  padding: 0.625rem 0.75rem;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background-color: var(--surface-subtle);
+  color: var(--ink-2);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.5;
+}
+
+dialog.assistant-review .assistant-review-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding-top: 0.875rem;
+  border-top: 1px solid var(--border);
+}
+
+dialog.assistant-review .assistant-confirm,
+dialog.assistant-review .assistant-decline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.25rem;
+  padding: 0 0.875rem;
+  border-radius: var(--radius-control);
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease, opacity 120ms ease;
+}
+
+dialog.assistant-review .assistant-confirm {
+  border: 1px solid var(--accent);
+  background-color: var(--accent);
+  color: var(--accent-fg);
+}
+
+dialog.assistant-review .assistant-confirm:hover {
+  opacity: 0.9;
+}
+
+dialog.assistant-review .assistant-decline {
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  color: var(--ink);
+}
+
+dialog.assistant-review .assistant-decline:hover,
+dialog.assistant-expand .assistant-decline:hover {
+  background-color: var(--surface-subtle);
+}
+
+/* ================================== Chat code/table block bar & expand modal */
+
+#agent-app .ns-rich .ar-chat-block {
+  margin: 0.5rem 0;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background-color: var(--surface);
+  overflow: hidden;
+}
+
+#agent-app .ns-rich .ar-chat-block-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.3rem 0.5rem;
+  border-bottom: 1px solid var(--border);
+  background-color: var(--surface-subtle);
+}
+
+#agent-app .ns-rich .ar-chat-block-label {
+  font-size: 0.65625rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+#agent-app .ns-rich .ar-chat-block-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+#agent-app .ns-rich .ar-chat-block-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 1.5rem;
+  padding: 0 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background-color: var(--surface);
+  color: var(--ink-2);
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+#agent-app .ns-rich .ar-chat-block-btn:hover {
+  border-color: var(--border-strong);
+  background-color: var(--surface-subtle);
+  color: var(--ink);
+}
+
+#agent-app .ns-rich .ar-chat-block > pre,
+#agent-app .ns-rich .ar-chat-block > .ns-table-scroll {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+dialog.assistant-expand {
+  margin: auto;
+  width: min(880px, calc(100vw - 2rem));
+  max-height: calc(100dvh - 3rem);
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background-color: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+  overflow: hidden;
+}
+
+dialog.assistant-expand[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+dialog.assistant-expand::backdrop {
+  background: rgba(15, 15, 18, 0.55);
+  backdrop-filter: blur(4px);
+}
+
+dialog.assistant-expand .assistant-expand-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.875rem 1.125rem;
+  border-bottom: 1px solid var(--border);
+  background-color: var(--surface-subtle);
+}
+
+dialog.assistant-expand .assistant-expand-head h2 {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+dialog.assistant-expand .assistant-expand-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+dialog.assistant-expand .assistant-confirm,
+dialog.assistant-expand .assistant-decline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2rem;
+  padding: 0 0.75rem;
+  border-radius: var(--radius-control);
+  font-family: var(--font-sans);
+  font-size: 0.78125rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease, opacity 120ms ease;
+}
+
+dialog.assistant-expand .assistant-confirm {
+  border: 1px solid var(--accent);
+  background-color: var(--accent);
+  color: var(--accent-fg);
+}
+
+dialog.assistant-expand .assistant-confirm:hover {
+  opacity: 0.9;
+}
+
+dialog.assistant-expand .assistant-decline {
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  color: var(--ink);
+}
+
+dialog.assistant-expand .assistant-expand-body {
+  flex: 1 1 auto;
+  overflow: auto;
+  padding: 1rem 1.125rem;
+}
+
+dialog.assistant-expand .assistant-expand-body pre {
+  margin: 0;
+  padding: 0.875rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background-color: var(--surface-subtle);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.78125rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+dialog.assistant-expand .assistant-expand-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+dialog.assistant-expand .assistant-expand-body th,
+dialog.assistant-expand .assistant-expand-body td {
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+dialog.assistant-expand .assistant-expand-body th {
+  font-weight: 600;
+  color: var(--ink-2);
+  background-color: var(--surface-subtle);
+  white-space: nowrap;
+}
+
+dialog.assistant-expand .assistant-expand-body code {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 0.08rem 0.3rem;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background-color: var(--surface-subtle);
+}

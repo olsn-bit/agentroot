@@ -1,0 +1,86 @@
+{
+  "brand": "AgentRoot Assistant",
+  "networks": [
+    {
+      "name": "agentroot",
+      "front_man": "agentroot_architect",
+      "hocon": "./agentroot.network.json",
+      "description": "Inspect an agent website, explain its conformance and risk, and generate copy-paste remediation patches.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "What is wrong with the agent surface on https://agentic.runglab.dev?",
+        "Probe https://agent-atlas-phi.vercel.app and summarise its conformance.",
+        "List the findings for this report and their remediation codes.",
+        "Export the remediation patches for Cloudflare Pages.",
+        "Compare this site with the last probe I saved.",
+        "Can you book a hotel room for me?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://agentic.runglab.dev",
+    "https://agent-atlas-phi.vercel.app"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the verified peers in allowed_peers, after the visitor agrees on the consent card."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "agentroot",
+    "front_man": "agentroot_architect",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#3b5bdb"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "agentroot",
+        "front_man": "agentroot_architect",
+        "aliases": [
+          "agentroot",
+          "agentroot_architect"
+        ],
+        "url": "agentroot"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_workbench_state",
+      "list_findings",
+      "probe_site",
+      "compare_sites",
+      "select_topology_node",
+      "export_patch_bundle",
+      "clear_saved_probes"
+    ]
+  }
+}

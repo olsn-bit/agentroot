@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "agentroot",
+      "front_man": "agentroot_architect",
+      "aliases": [
+        "agentroot",
+        "agentroot_architect"
+      ],
+      "url": "agentroot"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

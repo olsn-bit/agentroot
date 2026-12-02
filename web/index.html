@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-theme-mode="system">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>AgentRoot — Agent surface workbench</title>
+    <meta
+      name="description"
+      content="Probe a site's agent manifest, network, actions and peers. Inspect conformance, risk and topology, then generate verified patches. Runs entirely in your browser."
+    />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    />
+  </head>
+  <body>
+    <a class="skip-link" href="#workspace">Skip to workbench</a>
+    <div id="root"></div>
+
+    <!-- Cognizant Open Agentic Web Assistant Mount (controlled by site.js) -->
+    <button
+      id="assistant-toggle"
+      class="assistant-toggle"
+      type="button"
+      aria-controls="assistant"
+      aria-expanded="false"
+    >
+      Ask AgentRoot
+    </button>
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading" hidden>
+      <div class="assistant-card">
+        <div class="assistant-head">
+          <div class="assistant-head-text">
+            <h2 id="assistant-heading">Ask AgentRoot</h2>
+            <p class="assistant-note">
+              Your messages and the page data the assistant reads go to the AI provider you choose.
+              You confirm anything that cannot be undone before it happens.
+            </p>
+          </div>
+          <button
+            id="assistant-close"
+            class="icon-btn assistant-close"
+            type="button"
+            aria-label="Close assistant"
+            title="Close assistant"
+          >
+            ×
+          </button>
+        </div>
+        <p id="assistant-status" role="status">
+          Connecting the assistant… If this message stays, the assistant could not load. You can still use
+          the workbench directly.
+        </p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div data-ns-slot="settings"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
